@@ -1,0 +1,6 @@
+*.kicad_prl
+*.bak
+*-backups/
+__pycache__/
+fp-info-cache
+case/fit/*.stl

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerMUX 5C</title>
+<meta name="description" content="Open-hardware dual-input USB-C 5 V / 5 A redundant power board with ideal-diode switchover, status LEDs and an isolated alarm contact. KiCad, Gerbers, JLCPCB BOM/CPL and a 3D-printed case.">
+<style>
+:root {
+  --bg: #f7f8fa; --surface: #ffffff; --text: #1c2128; --muted: #59636e; --line: #d8dee4;
+  --accent: #0b7a4b; --accent-soft: #e3f4ec; --red: #c0392b; --warn-bg: #fff6e0; --warn-line: #e8c463;
+  --code: #eef1f4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216; --surface: #171b21; --text: #e6e9ed; --muted: #9aa4ae; --line: #2a313a;
+    --accent: #3ecf8e; --accent-soft: #15302a; --red: #ff6b5b; --warn-bg: #2d2614; --warn-line: #7a6326;
+    --code: #222831;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1216; --surface: #171b21; --text: #e6e9ed; --muted: #9aa4ae; --line: #2a313a;
+  --accent: #3ecf8e; --accent-soft: #15302a; --red: #ff6b5b; --warn-bg: #2d2614; --warn-line: #7a6326;
+  --code: #222831;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; }
+code { background: var(--code); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header.top { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+header.top strong { font-size: 1.05rem; letter-spacing: 0.01em; }
+nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 0.92rem; }
+nav a:hover { color: var(--text); }
+@media (max-width: 720px) { nav a.opt { display: none; } }
+.hero { padding: 48px 0 32px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+@media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-top: 32px; } }
+.hero h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 0 0 12px; }
+.hero p.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 20px; }
+.hero img { border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .btn.primary { color: #08140f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #08140f; } }
+.status { margin: 0 0 32px; padding: 14px 18px; border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 10px; }
+section { padding: 28px 0; border-top: 1px solid var(--line); }
+section h2 { font-size: 1.6rem; margin: 0 0 16px; }
+section h3 { font-size: 1.15rem; margin: 24px 0 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 700; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.g { background: #2ecc71; } .r { background: var(--red); }
+.on { color: var(--accent); font-weight: 600; } .off { color: var(--muted); } .flash { color: var(--red); font-weight: 700; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+figure { margin: 0; }
+figure img { border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
+ol.steps li { margin-bottom: 6px; }
+.note { color: var(--muted); font-size: 0.92rem; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <strong>PowerMUX 5C</strong>
+    <nav>
+      <a href="#why" class="opt">Why</a>
+      <a href="#leds" class="opt">LEDs</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#make">Make one</a>
+      <a href="#cost">Cost</a>
+      <a href="https://github.com/DMD486/PowerMUX-5C">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Two USB-C bricks.<br>One device that never goes down.</h1>
+      <p class="lead">PowerMUX 5C is a 60 × 50 mm open-hardware board that powers one 5 V / 5 A USB-C device from two power
+        bricks. If either brick fails, the other takes over instantly, and LEDs plus an isolated alarm contact tell you
+        which one.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/DMD486/PowerMUX-5C">View on GitHub</a>
+        <a class="btn" href="pcb/fab/powermux5c_gerbers.zip">Gerbers</a>
+        <a class="btn" href="BOM_JLCPCB_SMT.csv">BOM</a>
+        <a class="btn" href="pcb/fab/powermux5c_CPL.csv">CPL</a>
+      </div>
+    </div>
+    <img src="pcb/render_iso.png" alt="3D render of the PowerMUX 5C board with two USB-C inputs on the rear edge and the output, LEDs and alarm terminal on the front edge">
+  </div>
+
+  <p class="status"><strong>Status: design complete, not yet built and tested.</strong> The board passes KiCad's
+    design-rule check and JLCPCB's file review and placement preview. The case base has been printed and fits. No
+    assembled board has been powered up yet, so build one and run the bring-up test before relying on it.</p>
+
+  <section id="why">
+    <h2>Why use it</h2>
+    <p>Designed for small network gear that runs from a fixed 5 V / 5 A USB-C supply, such as the UniFi Cloud Gateway
+      Max, but it works with any device that takes plain 5 V over USB-C without a USB Power Delivery contract.
+      <span class="note">Product names only describe compatibility; this project isn't affiliated with any of those companies.</span></p>
+    <div class="grid">
+      <div class="card"><h3>No downtime</h3><p>Each input has its own ideal diode. The healthy brick takes over in microseconds; a dead or shorted brick can't pull the output down.</p></div>
+      <div class="card"><h3>UPS plus mains</h3><p>Put one brick on a UPS and one on the wall, or on two circuits. Either can drop out.</p></div>
+      <div class="card"><h3>Almost lossless</h3><p>About 40 mV drop at 3.2 A, against about 0.4 V for a Schottky diode. At most 0.16 W in each MOSFET at 5 A.</p></div>
+      <div class="card"><h3>Monitored</h3><p>Status LEDs, a flashing alarm LED and an isolated, fail-safe alarm contact for a UPS card, alarm panel or GPIO.</p></div>
+      <div class="card"><h3>Fully machine-assembled</h3><p>Every part is SMD, including the USB-C sockets and the push-in alarm terminal. Nothing to hand-solder.</p></div>
+      <div class="card"><h3>Cheap and open</h3><p>About $6.50 a board for 10, about $4 at 100. KiCad, scripts, Gerbers and a printable case under CERN-OHL-W.</p></div>
+    </div>
+  </section>
+
+  <section id="leds">
+    <h2>What the LEDs mean</h2>
+    <p>Four LEDs sit along the front edge. The case lid labels them <strong>A</strong>, <strong>B</strong>,
+      <strong>O</strong> and <strong>A</strong> (alarm).</p>
+    <div class="tablewrap"><table>
+      <tr><th>LED</th><th>Meaning</th></tr>
+      <tr><td><span class="dot g"></span><strong>A</strong> (green)</td><td>Input A is present and at least 4.4 V</td></tr>
+      <tr><td><span class="dot g"></span><strong>B</strong> (green)</td><td>Input B is present and at least 4.4 V</td></tr>
+      <tr><td><span class="dot g"></span><strong>O</strong> (green)</td><td>The output is powered</td></tr>
+      <tr><td><span class="dot r"></span><strong>A</strong> alarm (red)</td><td>Flashes while either input is missing or below 4.4 V</td></tr>
+    </table></div>
+    <h3>What you'll see</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Situation</th><th>A</th><th>B</th><th>O</th><th>Alarm LED</th><th>Alarm contact</th></tr>
+      <tr><td>Both bricks OK (normal)</td><td class="on">on</td><td class="on">on</td><td class="on">on</td><td class="off">off</td><td>closed</td></tr>
+      <tr><td>Brick A missing, dead or below 4.4 V</td><td class="off">off</td><td class="on">on</td><td class="on">on</td><td class="flash">flashing</td><td><strong>open</strong></td></tr>
+      <tr><td>Brick B missing, dead or below 4.4 V</td><td class="on">on</td><td class="off">off</td><td class="on">on</td><td class="flash">flashing</td><td><strong>open</strong></td></tr>
+      <tr><td>The brick recovers (above ~4.6 V)</td><td class="on">on</td><td class="on">on</td><td class="on">on</td><td class="off">off, by itself</td><td>closed, by itself</td></tr>
+      <tr><td>TEST button held (paperclip through the lid)</td><td class="off">off</td><td class="on">on</td><td class="on">on</td><td class="flash">flashing</td><td><strong>open</strong></td></tr>
+      <tr><td>Both bricks down</td><td class="off">off</td><td class="off">off</td><td class="off">off</td><td class="off">off</td><td><strong>open</strong></td></tr>
+    </table></div>
+    <p class="note">An input trips at 4.38 V falling and clears at 4.62 V rising; a 6.5 ms filter ignores glitches. The red
+      LED starts about 1 s after a fault and flashes 0.14 s about 1.3 times a second. The alarm contact is an optocoupler
+      output isolated to 3.75 kV, rated 80 V / 50 mA: <strong>closed = OK, open = alarm</strong>, and it also opens if the
+      board loses power.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="two">
+      <div>
+        <h3>Power path</h3>
+        <p>Each USB-C input feeds an <strong>MX74700T</strong> ideal-diode controller driving a 4.5 mΩ
+          <strong>BSC0906NS</strong> MOSFET. While current flows forward, the controller holds the drop at about 20 mV;
+          if current tries to flow backward into a failed brick, it turns the MOSFET off in about 0.45 µs. Both drains join
+          at the output socket.</p>
+        <p>The brick with the higher voltage at the board carries the load; bricks of the same model often share it. Either
+          brick must be able to carry the whole load alone. TVS diodes clamp spikes on every socket.</p>
+        <h3>Diagnostics</h3>
+        <p>A precise 2.495 V reference and an LM393 comparator watch each input. A second LM393 runs the alarm-LED flasher
+          and drives the optocoupler for the alarm contact. Everything runs from the output, so the surviving brick keeps
+          the monitoring alive, and it all draws about 10 mA.</p>
+        <h3>USB-C</h3>
+        <p>Inputs are plain USB-C sinks (5.1 kΩ on CC), so any brick switches its 5 V on; there's no USB PD. The output
+          advertises 3 A (the most possible without PD) but carries 5 A. Use 5 V / 5 A bricks and 5 A cables.</p>
+      </div>
+      <figure>
+        <img src="schematic.png" alt="Schematic of the PowerMUX 5C">
+        <figcaption>Schematic. The README has the pin-level netlist and every calculation.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="make">
+    <h2>Have it made</h2>
+    <p>The repository has everything JLCPCB needs to build complete boards.</p>
+    <ol class="steps">
+      <li>Upload <a href="pcb/fab/powermux5c_gerbers.zip"><code>pcb/fab/powermux5c_gerbers.zip</code></a> to JLCPCB's online quote.</li>
+      <li>PCB: FR-4, 2 layers, 1.6 mm, 1 oz, <strong>lead-free HASL</strong>, Mark on PCB: <strong>Remove Mark</strong>.</li>
+      <li>Turn on PCB Assembly: <strong>Economic</strong>, <strong>top side</strong>, Confirm Parts Placement: yes.</li>
+      <li>Upload <a href="BOM_JLCPCB_SMT.csv"><code>BOM_JLCPCB_SMT.csv</code></a> and <a href="pcb/fab/powermux5c_CPL.csv"><code>pcb/fab/powermux5c_CPL.csv</code></a>.</li>
+      <li>Check every polarised part in the placement preview (the README lists each one), then order.</li>
+      <li>On arrival, run the eight-step bring-up test in the README on one board, including a full-load hour with your device.</li>
+    </ol>
+  </section>
+
+  <section id="cost">
+    <h2>Cost by volume</h2>
+    <p>Fully assembled boards from JLCPCB, US dollars, before shipping and duties. PCB prices from JLC's quote on
+      2026-12-03; the 10-board column is a complete JLC quote for this design.</p>
+    <div class="tablewrap"><table>
+      <tr><th></th><th class="num">5</th><th class="num">10</th><th class="num">50</th><th class="num">100</th><th class="num">1,000</th></tr>
+      <tr><td>Bare PCBs</td><td class="num">$5.20</td><td class="num">$6.20</td><td class="num">$20.10</td><td class="num">$31.30</td><td class="num">$232.70</td></tr>
+      <tr><td>Assembly setup, stencil, checks</td><td class="num">$11.23</td><td class="num">$11.23</td><td class="num">$11.23</td><td class="num">$11.23</td><td class="num">$11.23</td></tr>
+      <tr><td>Loading fees (4 Extended parts)</td><td class="num">$12.36</td><td class="num">$12.36</td><td class="num">$12.36</td><td class="num">$12.36</td><td class="num">$12.36</td></tr>
+      <tr><td>Components (~$3.19 a board)</td><td class="num">$15.95</td><td class="num">$31.87</td><td class="num">$159.50</td><td class="num">$319.00</td><td class="num">$3,190.00</td></tr>
+      <tr><td>Soldering (~$0.37 a board)</td><td class="num">$1.83</td><td class="num">$3.66</td><td class="num">$18.30</td><td class="num">$36.60</td><td class="num">$366.00</td></tr>
+      <tr class="total"><td>Total</td><td class="num">$46.57</td><td class="num">$65.32</td><td class="num">$221.49</td><td class="num">$410.49</td><td class="num">$3,812.29</td></tr>
+      <tr class="total"><td>Per board</td><td class="num">$9.31</td><td class="num">$6.53</td><td class="num">$4.43</td><td class="num">$4.10</td><td class="num">$3.81</td></tr>
+    </table></div>
+    <p class="note">Component prices are the 10-board prices, so the 100 and 1,000 columns are upper limits; quantity
+      price breaks bring them down. Shipping for a small order to the US was about $25. Prices change: always check JLC's quote.</p>
+  </section>
+
+  <section id="case">
+    <h2>3D-printed case</h2>
+    <div class="two">
+      <figure><img src="case/case_render.png" alt="Rendered views of the printed case base"><figcaption>Base: USB-C windows and engraved labels.</figcaption></figure>
+      <figure><img src="case/lid_render.png" alt="Rendered view of the case lid with light-pipe holes and labels"><figcaption>Lid: light pipes, TEST hole and terminal release holes.</figcaption></figure>
+    </div>
+    <p>A parametric OpenSCAD case, 65.0 × 54.4 × 16.6 mm, with ready-to-print STLs. It prints without supports on a standard
+      0.4 mm nozzle and a single-colour printer, and four M3 × 12 screws into heat-set inserts hold both the board and the
+      lid. A fit-check script tests it against the real KiCad board model. See <a href="https://github.com/DMD486/PowerMUX-5C/blob/main/case/README.md">case/README.md</a>.</p>
+  </section>
+
+  <section id="files">
+    <h2>Make it your own</h2>
+    <div class="grid">
+      <div class="card"><h3><a href="https://github.com/DMD486/PowerMUX-5C/tree/main/pcb">pcb/</a></h3><p>KiCad 10 board plus the Python scripts that place, route (with Freerouting), check and export it.</p></div>
+      <div class="card"><h3><a href="https://github.com/DMD486/PowerMUX-5C/tree/main/case">case/</a></h3><p>OpenSCAD source, STLs, renders and the fit check.</p></div>
+      <div class="card"><h3><a href="https://github.com/DMD486/PowerMUX-5C/blob/main/README.md">README</a></h3><p>Full description, netlist, design calculations, BOM, ordering guide and bring-up test.</p></div>
+      <div class="card"><h3><a href="https://github.com/DMD486/PowerMUX-5C/blob/main/datasheets/INDEX.md">Datasheets</a></h3><p>Links to every part's datasheet and the footprint checks.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    PowerMUX 5C is open hardware under the <a href="https://github.com/DMD486/PowerMUX-5C/blob/main/LICENSE">CERN Open Hardware Licence v2 – Weakly Reciprocal</a>.
+    Provided as-is, without warranty, and not certified to any safety standard.
+  </div>
+</footer>
+</body>
+</html>
