@@ -12,10 +12,10 @@ It was designed for small network gear that runs from a fixed 5 V / 5 A USB-C su
 Power Delivery contract. Product names here only describe compatibility; this project is not affiliated with any of
 those companies, and nothing on the board or the case carries a third-party brand.
 
-> **Project status: design complete, not yet built and tested.** The board is routed and passes KiCad's design-rule check
-> with no violations. The JLCPCB files have been through JLC's file review and placement preview. The 3D-printed case base
-> has been printed and fits; the lid has been revised after its first print. No assembled board has been powered up yet,
-> so treat rev A as a first build: run the bring-up test below on one board before you rely on it.
+> **Project status: built, tested and working.** Rev A boards have been built from the files in this repository, and the
+> power failover has been tested extensively in real use: losing either input switches the load to the other with no
+> interruption. The 3D-printed case base has been printed and fits; the lid has been revised after its first print. Run the
+> bring-up test below on each board you build.
 
 **Contents:** [Why use it](#why-use-it) · [What the LEDs mean](#what-the-leds-and-the-alarm-contact-mean) ·
 [How it works](#how-it-works) · [USB-C behaviour](#usb-c-behaviour-read-this-before-ordering) ·
@@ -478,5 +478,5 @@ The hardware design (board, schematic, case and all files in this repository) is
 sell boards based on it; if you distribute a modified version of the design itself, share those changes under the same
 licence.
 
-This design is provided as-is, without warranty. It has not been certified to any safety standard. Build and test one
-board before relying on it.
+This design is provided as-is, without warranty. It has not been certified to any safety standard. Run the bring-up
+test on each board before relying on it.

@@ -49,7 +49,7 @@ nav a:hover { color: var(--text); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 :root[data-theme="dark"] .btn.primary { color: #08140f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #08140f; } }
-.status { margin: 0 0 32px; padding: 14px 18px; border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 10px; }
+.status { margin: 0 0 32px; padding: 14px 18px; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 10px; }
 section { padding: 28px 0; border-top: 1px solid var(--line); }
 section h2 { font-size: 1.6rem; margin: 0 0 16px; }
 section h3 { font-size: 1.15rem; margin: 24px 0 8px; }
@@ -109,9 +109,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     <img src="pcb/render_iso.png" alt="3D render of the PowerMUX 5C board with two USB-C inputs on the rear edge and the output, LEDs and alarm terminal on the front edge">
   </div>
 
-  <p class="status"><strong>Status: design complete, not yet built and tested.</strong> The board passes KiCad's
-    design-rule check and JLCPCB's file review and placement preview. The case base has been printed and fits. No
-    assembled board has been powered up yet, so build one and run the bring-up test before relying on it.</p>
+  <p class="status"><strong>Status: built, tested and working.</strong> Rev A boards have been built from these files,
+    and the power failover has been tested extensively in real use: losing either input switches the load to the other
+    with no interruption. Run the bring-up test on each board you build.</p>
 
   <section id="why">
     <h2>Why use it</h2>

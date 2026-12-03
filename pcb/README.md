@@ -4,7 +4,8 @@
 
 ## Status
 
-**Routed, DRC clean, fab files written (2026-11-11).** `powermux5c.kicad_pcb` is the finished board: `kicad-cli pcb drc
+**Built and working.** Rev A boards have been made from these files and the power failover has been tested extensively
+in real use. Design checks (2026-11-11): `powermux5c.kicad_pcb` is the finished board: `kicad-cli pcb drc
 --severity-all --refill-zones` reports 0 violations, 0 warnings and 0 unconnected items (`drc.json`). Every part except the
 four connectors is at least 2.5 mm from every edge. `fab/` holds the Gerbers/drill zip and the placement file (65 parts,
 matching `../BOM_JLCPCB_SMT.csv`). JLC's DFM review and placement preview have been checked (including the `TDSON-8-1`
