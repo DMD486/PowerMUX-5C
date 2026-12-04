@@ -4,7 +4,7 @@ Writes pcb/fab/:
   gerbers/                  Gerbers + Excellon drill files (zip this folder, or use powermux5c_gerbers.zip)
   powermux5c_gerbers.zip    upload this as the PCB
   powermux5c_CPL.csv        placement file in JLC's columns, for the parts in BOM_JLCPCB_SMT.csv
-and refreshes pcb/render_top.png and pcb/render_iso.png.
+and refreshes pcb/render_top.png, pcb/render_iso.png and pcb/render_bottom.png.
 
 Run with any Python 3 (it only calls kicad-cli):  python export_jlc.py
 """
@@ -90,4 +90,6 @@ run("pcb", "render", "--side", "top", "--width", "1600", "--height", "1300", "--
     "-o", os.path.join(HERE, "render_top.png"), PCB)
 run("pcb", "render", "--rotate", "-40,0,25", "--perspective", "--width", "1600", "--height", "1200", "--quality", "high",
     "-o", os.path.join(HERE, "render_iso.png"), PCB)
-print("renders: render_top.png, render_iso.png")
+run("pcb", "render", "--side", "bottom", "--width", "1600", "--height", "1300", "--quality", "high",
+    "-o", os.path.join(HERE, "render_bottom.png"), PCB)
+print("renders: render_top.png, render_iso.png, render_bottom.png")

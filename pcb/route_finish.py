@@ -22,7 +22,7 @@ VIA_D, VIA_DRILL = 0.6, 0.3
 HV = {"VIN_A", "VIN_B", "VOUT"}
 clr = lambda item: 0.3 if item.GetNetname() in HV else 0.25   # net-class clearance (0.2) plus margin
 ISO = [(42.7, 29.8, 60.0, 34.8), (40.7, 34.2, 60.0, 50.0)]   # J4 isolation area (L-shaped) plus margin: no vias
-LOGOS = [(27.4, 0.8, 32.6, 6.1), (15.6, 14.9, 34.4, 18.1), (50.4, 12.9, 59.0, 20.6)]   # OSHW and PowerMUX logos, ratings text: no stitching vias
+LOGOS = [(26.4, 0.4, 33.6, 7.9), (15.6, 14.9, 34.4, 18.1), (50.4, 12.9, 59.0, 20.6)]   # OSHW and PowerMUX logos, ratings text: no stitching vias
 EDGE = (1.0, 1.0, 59.0, 49.0)
 
 b = pcbnew.LoadBoard(PCB)

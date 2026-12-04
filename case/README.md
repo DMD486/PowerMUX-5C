@@ -1,14 +1,22 @@
-# 3D-printed case: PowerMUX 5C Solid State ATS (rev A board)
+# 3D-printed case: PowerMUX 5C Solid State ATS (rev A and rev B boards)
 
 ![preview](case_preview.png)
 
 `powermux5c_case.scad` is a parametric OpenSCAD model with three printable parts (base, lid, light pipe), with USB-C
 windows and a slot for the push-in alarm terminal. Its dimensions come from the KiCad board and the connector drawings.
 
-**Status (2026-12-01): the base has been printed and fits; the lid was revised after its first print** (see "Changes
-after the first print" below) and the revised lid has not been printed yet. The printable STLs are in `stl/`. All three
+**Status: printed and fitted.** The base and the revised lid (see "Changes after the first print" below) have been
+printed and fit the board. Rev A and rev B boards have the same outline, holes and parts, so the case fits both. The
+printable STLs are in `stl/`. All three
 are watertight. `fit_check.py` places the real KiCad board model inside the rendered parts and finds no collisions (see
 "Fit check" below).
+
+## Photos
+
+| | |
+|---|---|
+| ![Board in the case base](../photos/case_open.jpg) | ![Closed case, front: OUT and ALARM](../photos/case_front.jpg) |
+| ![Closed case, rear: IN A and IN B](../photos/case_rear.jpg) | ![Lid: LED windows labelled A B O A, T for TEST, two terminal release holes](../photos/case_lid.jpg) |
 
 ## Files
 

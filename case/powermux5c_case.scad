@@ -1,4 +1,4 @@
-// PowerMUX 5C Solid State ATS (rev A board): 3D-printed enclosure, base + lid + light pipes.
+// PowerMUX 5C Solid State ATS (rev A and rev B boards): 3D-printed enclosure, base + lid + light pipes.
 // Positions below are KiCad board coordinates from pcb/powermux5c.kicad_pcb (x to the right seen from above, y from the
 // rear edge to the front edge). KiCad's y axis points down the screen, so with OpenSCAD's z up the board's x runs the
 // other way: bx() converts. Using the KiCad numbers directly would give a mirror-image case.

@@ -2,7 +2,7 @@
 <rect x="0" y="0" width="1560" height="2060" fill="#ffffff"/>
 <rect x="10" y="10" width="1540" height="2040" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 <text x="30" y="44" font-size="22" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">PowerMUX 5C Solid State ATS</text>
-<text x="30" y="68" font-size="14" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#475569">5 V USB-C dual-input ideal-diode OR, up to 5 A · 2× MX74700T + 2× N-MOSFET · self-clearing diagnostics · rev A</text>
+<text x="30" y="68" font-size="14" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#475569">5 V USB-C dual-input ideal-diode OR, up to 5 A · 2× MX74700T + 2× N-MOSFET · self-clearing diagnostics · rev B</text>
 <text x="1530" y="44" font-size="13" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#1d4ed8">Blue = power path (≥4 mm pours, 1 oz)</text>
 <text x="1530" y="64" font-size="13" text-anchor="end" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#92400e">Yellow flags = net labels (same name = connected)</text>
 <rect x="150" y="140" width="120" height="150" rx="6" fill="#f1f5f9" stroke="#1a1a1a" stroke-width="2"/>
@@ -348,7 +348,7 @@
 <rect x="1133" y="705" width="14" height="40" stroke="#1a1a1a" stroke-width="2" fill="none"/>
 <line x1="1140" y1="745" x2="1140" y2="760" stroke="#1a1a1a" stroke-width="2"/>
 <text x="1152" y="722" font-size="13" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">R7</text>
-<text x="1152" y="738" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">2.2k</text>
+<text x="1152" y="738" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">10k</text>
 <line x1="1140" y1="760" x2="1140" y2="828" stroke="#1a1a1a" stroke-width="2"/>
 <circle cx="1140" cy="794" r="4.5" fill="#1a1a1a"/>
 <line x1="1140" y1="794" x2="1160" y2="794" stroke="#1a1a1a" stroke-width="2"/>
@@ -380,7 +380,7 @@
 <rect x="1293" y="705" width="14" height="40" stroke="#1a1a1a" stroke-width="2" fill="none"/>
 <line x1="1300" y1="745" x2="1300" y2="760" stroke="#1a1a1a" stroke-width="2"/>
 <text x="1312" y="722" font-size="13" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">R8</text>
-<text x="1312" y="738" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">2.2k</text>
+<text x="1312" y="738" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">10k</text>
 <line x1="1300" y1="760" x2="1300" y2="828" stroke="#1a1a1a" stroke-width="2"/>
 <circle cx="1300" cy="794" r="4.5" fill="#1a1a1a"/>
 <line x1="1300" y1="794" x2="1320" y2="794" stroke="#1a1a1a" stroke-width="2"/>
@@ -412,7 +412,7 @@
 <rect x="1463" y="705" width="14" height="40" stroke="#1a1a1a" stroke-width="2" fill="none"/>
 <line x1="1470" y1="745" x2="1470" y2="760" stroke="#1a1a1a" stroke-width="2"/>
 <text x="1482" y="722" font-size="13" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">R9</text>
-<text x="1482" y="738" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">2.2k</text>
+<text x="1482" y="738" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">10k</text>
 <line x1="1470" y1="760" x2="1470" y2="780" stroke="#1a1a1a" stroke-width="2"/>
 <polygon points="1458,780 1482,780 1470,800" fill="#bbf7d0" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="1458" y1="800" x2="1482" y2="800" stroke="#1a1a1a" stroke-width="2"/>
@@ -819,7 +819,7 @@
 <rect x="1003" y="1705" width="14" height="40" stroke="#1a1a1a" stroke-width="2" fill="none"/>
 <line x1="1010" y1="1745" x2="1010" y2="1760" stroke="#1a1a1a" stroke-width="2"/>
 <text x="1022" y="1722" font-size="13" text-anchor="start" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">R10</text>
-<text x="1022" y="1738" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">510R</text>
+<text x="1022" y="1738" font-size="12" text-anchor="start" font-weight="normal" font-family="Consolas, Menlo, monospace" fill="#1a1a1a">1.5k</text>
 <line x1="1010" y1="1760" x2="1010" y2="1780" stroke="#1a1a1a" stroke-width="2"/>
 <polygon points="998,1780 1022,1780 1010,1800" fill="#fca5a5" stroke="#1a1a1a" stroke-width="2"/>
 <line x1="998" y1="1800" x2="1022" y2="1800" stroke="#1a1a1a" stroke-width="2"/>

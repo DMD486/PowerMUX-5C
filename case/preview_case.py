@@ -46,7 +46,7 @@ def usb(ax, x, label):
 
 
 fig = plt.figure(figsize=(15, 10.5), dpi=110)
-fig.suptitle("PowerMUX 5C Solid State ATS: 3D-printed case proposal (rev A board)", fontsize=15, fontweight="bold", x=0.02, ha="left")
+fig.suptitle("PowerMUX 5C Solid State ATS: 3D-printed case proposal (rev A and rev B boards)", fontsize=15, fontweight="bold", x=0.02, ha="left")
 
 # rear wall, seen from behind (same left-right as the top view)
 ax = fig.add_subplot(2, 2, 1)

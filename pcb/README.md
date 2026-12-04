@@ -1,11 +1,13 @@
-# PCB layout: PowerMUX 5C Solid State ATS, rev A
+# PCB layout: PowerMUX 5C Solid State ATS, rev B
 
 ![top](render_top.png)
 
 ## Status
 
-**Built and working.** Rev A boards have been made from these files and the power failover has been tested extensively
-in real use. Design checks (2026-11-11): `powermux5c.kicad_pcb` is the finished board: `kicad-cli pcb drc
+**Rev B. Built and working as rev A.** Rev A boards were built and the power failover has been tested extensively in
+real use. Rev B (2026-12-04) changes only the LED resistor values and the silkscreen, applied to the routed rev A board by
+`rev_b_update.py`; its copper, mask, paste, drill and outline Gerbers and its placement file are identical to rev A's.
+Design checks: `powermux5c.kicad_pcb` is the finished board: `kicad-cli pcb drc
 --severity-all --refill-zones` reports 0 violations, 0 warnings and 0 unconnected items (`drc.json`). Every part except the
 four connectors is at least 2.5 mm from every edge. `fab/` holds the Gerbers/drill zip and the placement file (65 parts,
 matching `../BOM_JLCPCB_SMT.csv`). JLC's DFM review and placement preview have been checked (including the `TDSON-8-1`
@@ -23,8 +25,10 @@ rotation offset for Q1/Q2, folded back into `export_jlc.py` and `fab/powermux5c_
 | `drc.json` | The final DRC report. |
 | `route_import.py` | Imports the autorouted session, removes the temporary keep-outs and refills the pours. |
 | `route_finish.py` | Removes dangling autorouter stubs, adds GND stitching vias and makes sure every ground island is joined. |
-| `export_jlc.py` | Writes `fab/` (Gerbers, drill, CPL) and refreshes the two renders. |
+| `export_jlc.py` | Writes `fab/` (Gerbers, drill, CPL) and refreshes the three renders (top, angled, bottom). |
 | `make_logo_footprints.py` | Converts `../PowerMUX-5C-logo.png` and `../oshw-logo.webp` into silkscreen-only footprints in `ucg_parts.pretty/`. Run it with normal Python (needs Pillow) whenever a logo changes. |
+| `rev_b_update.py` | Turns the routed rev A board into rev B without touching copper: LED resistor values, larger open-source-hardware logo, title moved down, back-side legend. Run once with KiCad's Python. |
+| `back_silk.py` | The rev B silkscreen (front title position, logo position, back-side legend), shared by `build_board.py` and `rev_b_update.py`. |
 | `drcsum.py` | Prints a one-screen summary of a `kicad-cli pcb drc --format json` report. |
 | `ucg_parts.pretty/` | Custom footprints: `TerminalBlock_2060-452_1x02_P4.00mm_SMD` (alarm terminal, from the HDGC drawing's PCB layout; origin at the body centre), `SOP-4_SL_4.4x3.9mm_P2.54mm` (ICPL-356, from its datasheet's recommended land) and the two logos. |
 
@@ -59,7 +63,11 @@ rotation offset for Q1/Q2, folded back into `export_jlc.py` and `fab/powermux5c_
 
 **Silkscreen**
 - Every component has a designator at 0.8 mm text height. `build_board.py` places them automatically, clear of pads, other silkscreen and every part body.
-- The PowerMUX 5C logo is 18 × 2.6 mm on the drain band; the open-source-hardware logo is 4.6 mm wide at the rear centre. Stitching vias stay off both logos.
+- The PowerMUX 5C logo is 18 × 2.6 mm on the drain band; the open-source-hardware logo is 6.6 × 7.0 mm at the rear centre
+  (4.6 mm wide in rev A), with "Solid State ATS" and the revision line below it. Stitching vias stay off both logos.
+- **Back (rev B):** a centred legend in 0.9–1.5 mm text: the title and revision, what each LED means, how the alarm
+  contact works, and the licence (CERN-OHL-W v2, weakly reciprocal). The bottom has no parts; the legend runs over the
+  ground and VOUT pours and a few tented vias, as the rev A front text did without trouble.
 - **Ratings:** IN A / IN B are marked 5V 5A at the rear corners, OUT 5V 5A at the front, and a block right of Q2 reads
   "5V ONLY / NO USB PD / IN: 5V 5A / OUT: 5V 5A / USE 5A CABLES". `route_finish.py` keeps stitching vias off it.
 - The USB-C receptacles' outline lines that would run off the board edge are moved to the fab layer.

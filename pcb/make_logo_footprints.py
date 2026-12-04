@@ -89,4 +89,4 @@ def footprint(name, path, mode, width_mm, descr):
 
 
 footprint("PowerMUX5C_Logo", os.path.join(ROOT, "PowerMUX-5C-logo.png"), "white_on_black", 18.0, "PowerMUX 5C logo,")
-footprint("OSHW_Logo", os.path.join(ROOT, "oshw-logo.webp"), "alpha", 4.6, "Open source hardware logo,")
+footprint("OSHW_Logo", os.path.join(ROOT, "oshw-logo.webp"), "alpha", 6.6, "Open source hardware logo,")

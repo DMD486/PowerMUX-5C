@@ -1,6 +1,6 @@
 # PowerMUX 5C: dual-input USB-C 5 V / 5 A redundant power board
 
-![PowerMUX 5C board, top view](pcb/render_top.png)
+![Assembled PowerMUX 5C board](photos/board_top.jpg)
 
 **PowerMUX 5C** is a small open-hardware board (60 × 50 mm) that powers one **5 V USB-C** device from **two** USB-C power
 bricks at once. If either brick fails, is unplugged or loses mains power, the other one carries the load with no
@@ -12,15 +12,34 @@ It was designed for small network gear that runs from a fixed 5 V / 5 A USB-C su
 Power Delivery contract. Product names here only describe compatibility; this project is not affiliated with any of
 those companies, and nothing on the board or the case carries a third-party brand.
 
-> **Project status: built, tested and working.** Rev A boards have been built from the files in this repository, and the
-> power failover has been tested extensively in real use: losing either input switches the load to the other with no
-> interruption. The 3D-printed case base has been printed and fits; the lid has been revised after its first print. Run the
-> bring-up test below on each board you build.
+> **Project status: built, tested and working.** Rev A boards have been built, and the power failover has been tested
+> extensively in real use: losing either input switches the load to the other with no interruption. The 3D-printed case
+> has been printed and fits. The files here are **rev B**, which changes only the four LED resistors' values and the silkscreen; the
+> copper is identical to the tested rev A (see [Revision history](#revision-history)). Run the bring-up test below on each
+> board you build.
 
-**Contents:** [Why use it](#why-use-it) · [What the LEDs mean](#what-the-leds-and-the-alarm-contact-mean) ·
+**Contents:** [Photos](#photos) · [Why use it](#why-use-it) · [What the LEDs mean](#what-the-leds-and-the-alarm-contact-mean) ·
 [How it works](#how-it-works) · [USB-C behaviour](#usb-c-behaviour-read-this-before-ordering) ·
 [Having it made](#having-the-board-made) · [Cost](#cost-by-volume) · [Case](#3d-printed-case) ·
-[Modifying it](#modifying-the-design) · [Files](#files) · [Reference](#technical-reference) · [Licence](#licence)
+[Modifying it](#modifying-the-design) · [Files](#files) · [Revisions](#revision-history) · [Reference](#technical-reference) ·
+[Licence](#licence)
+
+## Photos
+
+Rev A boards as built by JLCPCB, and the 3D-printed case.
+
+| | |
+|---|---|
+| ![Assembled board, top view](photos/board_top.jpg) | ![Assembled board, angled view](photos/board_angle.jpg) |
+| ![Board in the case base](photos/case_open.jpg) | ![Closed case, front: OUT and ALARM](photos/case_front.jpg) |
+| ![Closed case, rear: IN A and IN B](photos/case_rear.jpg) | ![Case lid: LED windows, TEST and terminal release holes](photos/case_lid.jpg) |
+
+The photos show rev A. Rev B looks the same except for the larger open-source-hardware logo, the title moved down below it,
+and a printed legend on the back:
+
+| Rev B top | Rev B back |
+|---|---|
+| ![Rev B top, rendered](pcb/render_top.png) | ![Rev B back with the LED, alarm and licence legend, rendered](pcb/render_bottom.png) |
 
 ## Why use it
 
@@ -73,9 +92,10 @@ There are four LEDs along the front edge, next to the output socket. The case li
   stops within about 50 ms of recovery.
 - **TEST button:** pressing it (with a paperclip, through the case lid) makes input A read as failed while power keeps
   flowing normally, so you can check the LEDs and your alarm wiring at any time.
-- **LED brightness:** the green LEDs run at about 1 mA through 2.2 kΩ (R7–R9) and the red one at 5.8 mA peak through
-  510 Ω (R10). To dim them, raise those resistors: 10 kΩ for the greens and 1 kΩ for the red make them roughly 40–50 %
-  and 20–30 % dimmer to the eye. Nothing else in the circuit depends on these values.
+- **LED brightness:** the green LEDs run at about 0.25 mA through 10 kΩ (R7–R9) and the red one at about 2 mA peak
+  through 1.5 kΩ (R10). Rev A used 2.2 kΩ and 510 Ω, which were brighter than needed (see
+  [Revision history](#revision-history)). To change the brightness, change only those resistors: nothing else in the
+  circuit depends on them. Lower values are brighter.
 - **What it can't detect:** a failed MOSFET on the board. If one fails open, power still flows through its built-in diode,
   warmer and with about 0.4 V more drop. If one fails shorted and its brick then dies, the dead input is back-fed and
   still reads as present.
@@ -120,7 +140,7 @@ N-channel MOSFET. The two MOSFET drains join on the output, which goes to J3 (OU
   reverse-polarity case to handle.
 
 **Diagnostics.** Everything runs from the 5 V output, so the surviving brick keeps the monitoring alive. The whole circuit
-draws about 10 mA.
+draws about 7 mA.
 
 1. **Reference:** U6 (CJ431, ±0.5 %) makes a precise 2.495 V reference.
 2. **Detectors:** U5 (LM393 dual comparator) compares a divided-down copy of each input against the reference. Each
@@ -175,7 +195,7 @@ Gerbers; the BOM and placement file are in JLC's format and the LCSC part number
    Remove Mark** (free; JLC adds no order number). Leave everything else at the defaults.
 3. **PCB Assembly:** turn it on. **Economic**, **top side**, choose your quantity, and set **Confirm Parts Placement**
    to yes.
-4. Upload the **BOM** and **CPL** files when asked. All 28 BOM lines should match a part in stock; if one is out of
+4. Upload the **BOM** and **CPL** files when asked. All 26 BOM lines should match a part in stock; if one is out of
    stock, see [Substitutes](#substitutes).
 5. **Check the placement preview: check every polarised part before paying.** The placement file already includes JLC's
    rotation corrections, but always check:
@@ -245,7 +265,9 @@ JLC assembly quote for this design.
 
 ## 3D-printed case
 
-![case](case/case_render.png)
+| | |
+|---|---|
+| ![Closed case, front](photos/case_front.jpg) | ![Board in the case base](photos/case_open.jpg) |
 
 [`case/`](case/) has a parametric OpenSCAD case (base, lid and four light pipes), ready-to-print STLs and a fit check
 that tests the case against the real KiCad board model. It is 65.0 × 54.4 × 16.6 mm, prints without supports on a
@@ -281,19 +303,30 @@ Everything is meant to be changed:
 | `index.html` | The project web page (GitHub Pages) |
 | `schematic.svg` / `schematic.png` | Schematic drawing |
 | `tools_gen_schematic.py` | Script that regenerates `schematic.svg` |
-| `BOM_JLCPCB_SMT.csv` | Bill of materials in JLCPCB's upload format (28 lines, 65 parts) |
+| `BOM_JLCPCB_SMT.csv` | Bill of materials in JLCPCB's upload format (26 lines, 65 parts) |
 | `pcb/` | KiCad 10 board, generation and routing scripts, custom footprints, DRC report. See [`pcb/README.md`](pcb/README.md) |
 | `pcb/fab/` | Gerber/drill zip and placement (CPL) file for JLCPCB, written by `pcb/export_jlc.py` |
 | `case/` | OpenSCAD case, printable STLs, fit check and renders. See [`case/README.md`](case/README.md) |
+| `photos/` | Photos of the built rev A boards and the printed case (metadata removed) |
 | `datasheets/INDEX.md` | Links to every part's datasheet and the footprint checks made against them |
 | `PowerMUX-5C-logo.png`, `oshw-logo.webp` | Board logo and the open-source-hardware logo (both on the silkscreen) |
 | `LICENSE` | CERN Open Hardware Licence v2, weakly reciprocal |
+
+## Revision history
+
+| Rev | Changes | Why |
+|---|---|---|
+| **B** (current files) | **LED resistors:** R7–R9 (green) 2.2 kΩ → 10 kΩ; R10 (red) 510 Ω → 1.5 kΩ. **Front silkscreen:** open-source-hardware logo 4.6 → 6.6 mm wide; "Solid State ATS" and the revision line moved down below it. **Back silkscreen:** new legend explaining each LED, the alarm contact and the licence. | On the built rev A boards the LEDs were much brighter than needed: rev B's greens look roughly 40–50 % dimmer and the red roughly 30–40 % dimmer. The new values are already on the board (R5/R6 and R17/R18), so the BOM drops from 28 to 26 lines. The silkscreen changes make the board explain itself without the README. **No copper changes:** the board was not re-routed; the copper, solder mask, paste, drill and outline Gerbers and the placement file are identical to rev A. |
+| **A** | First release. | Built and tested; power failover tested extensively in real use. |
+
+The rev B board file was made from the routed rev A board by `pcb/rev_b_update.py`, which changes only the values and the
+silkscreen. `pcb/build_board.py` also has the rev B values and silkscreen, for anyone who rebuilds and re-routes the board.
 
 ## Technical reference
 
 ### Diagnostics in detail
 
-**Supply.** Everything runs straight from VOUT (≈ 5 V). The total load is about 10 mA (≈ 50 mW). Each MX74700T draws
+**Supply.** Everything runs straight from VOUT (≈ 5 V). The total load is about 7 mA (≈ 35 mW). Each MX74700T draws
 another 0.3 mA from its own input.
 
 **Reference.** U6 (CJ431, ±0.5 %) is a 2.495 V shunt reference biased by R18 (1.5 kΩ, 1.3–1.7 mA).
@@ -309,7 +342,7 @@ another 0.3 mA from its own input.
 - **Outputs:** open-collector with 47 kΩ pull-ups (R22/R26). High = input OK. Low = input bad.
 
 **Green input LEDs (D4/D5).**
-- Each LED is fed from VOUT through 2.2 kΩ (~1.0 mA).
+- Each LED is fed from VOUT through 10 kΩ (~0.25 mA; 2.2 kΩ and ~1 mA in rev A).
 - When its detector output goes low, D9/D10 pull the LED's anode down to ~0.8 V, below the LED's turn-on voltage (2.6 V),
   so it goes off.
 - The 1N4148W stops a *healthy* channel's LED from being dragged down by the shared fault line.
@@ -331,9 +364,9 @@ That's acceptable: TI and onsemi specify a correct output as long as the other i
   **J4 is closed**.
 - **Fault:** FAULT_OK ≈ 0.7 V, so the output is off and **J4 is open**.
 
-**Red LED.** U3A drives Q3 (2N7002), which draws D7's current from VOUT through R10 (510 Ω).
+**Red LED.** U3A drives Q3 (2N7002), which draws D7's current from VOUT through R10 (1.5 kΩ; 510 Ω in rev A).
 - U3A's output rises to about 3.7–4.0 V through R11 (47 kΩ), well above the 2N7002's 2.5 V maximum threshold.
-- D7 is a KT-0603R. It runs at **5.8 mA peak (29 % of rating)** and about 1.1 mA average.
+- D7 is a KT-0603R. It runs at **about 2 mA peak (10 % of rating)** and about 0.4 mA average.
 
 **SW1 TEST.**
 - Shorts input A's detector input (SENA) to ground. Input A then reads as failed for as long as the button is held, while
@@ -427,14 +460,12 @@ Extended** parts have none in Economic assembly; **Extended** parts cost a loadi
 | C4 | 10 µF 25 V 0805 | C15850 | **Basic** | 0.032 |
 | C9–C11 | 1 µF 50 V 0805 | C28323 | **Basic** | 0.028 |
 | R1–R4 | 5.1 kΩ | C27834 | **Basic** | 0.006 |
-| R5, R6 | 10 kΩ | C17414 | **Basic** | 0.003 |
-| R7–R9 | 2.2 kΩ | C17520 | **Basic** | 0.005 |
-| R10 | 510 Ω | C17734 | **Basic** | 0.004 |
+| R5–R9 | 10 kΩ | C17414 | **Basic** | 0.003 |
 | R11, R22, R26, R27 | 47 kΩ | C17713 | **Basic** | 0.007 |
 | R12–R14 | 100 kΩ | C149504 | **Basic** | 0.006 |
 | R15 | 1 MΩ | C17514 | **Basic** | 0.004 |
 | R16 | 150 kΩ | C17470 | **Basic** | 0.005 |
-| R17, R18 | 1.5 kΩ | C4310 | **Basic** | 0.003 |
+| R10, R17, R18 | 1.5 kΩ | C4310 | **Basic** | 0.003 |
 | R19, R23 | 12 kΩ | C17444 | **Basic** | 0.003 |
 | R20, R24 | 15 kΩ | C17475 | **Basic** | 0.004 |
 | R21, R25 | 220 kΩ | C17556 | **Basic** | 0.003 |

@@ -1,4 +1,4 @@
-"""Generate schematic.svg for the PowerMUX 5C Solid State ATS (rev A: 2x MX74700T + N-MOSFET, USB-C, self-clearing diagnostics).
+"""Generate schematic.svg for the PowerMUX 5C Solid State ATS (rev B: 2x MX74700T + N-MOSFET, USB-C, self-clearing diagnostics).
 
 Usage: python tools_gen_schematic.py schematic.svg
 """
@@ -247,7 +247,7 @@ def usbc_in(x, y, ref, title, cc1, cc2, rd1, rd2):
 add(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#ffffff"/>')
 add(f'<rect x="10" y="10" width="{W-20}" height="{H-20}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>')
 text(30, 44, "PowerMUX 5C Solid State ATS", 22, weight="bold")
-text(30, 68, "5 V USB-C dual-input ideal-diode OR, up to 5 A · 2× MX74700T + 2× N-MOSFET · self-clearing diagnostics · rev A", 14, color=GREY)
+text(30, 68, "5 V USB-C dual-input ideal-diode OR, up to 5 A · 2× MX74700T + 2× N-MOSFET · self-clearing diagnostics · rev B", 14, color=GREY)
 text(W - 30, 44, "Blue = power path (≥4 mm pours, 1 oz)", 13, "end", color=BLUE)
 text(W - 30, 64, "Yellow flags = net labels (same name = connected)", 13, "end", color="#92400e")
 
@@ -357,7 +357,7 @@ text(1300, 640, "Green LEDs", 15, "middle", "bold")
 for x, rref, dref, iso, det, title in ((1140, "R7", "D4", "D9", "DETA", "Input A OK"),
                                        (1300, "R8", "D5", "D10", "DETB", "Input B OK")):
     label_up(x, 690, "VOUT")
-    yr = res_v(x, 690, rref, "2.2k")
+    yr = res_v(x, 690, rref, "10k")
     yn = yr + 34
     wire(x, yr, x, yn + 34)
     dot(x, yn)
@@ -367,7 +367,7 @@ for x, rref, dref, iso, det, title in ((1140, "R7", "D4", "D9", "DETA", "Input A
     gnd(x, yl)
     text(x, yl + 48, title, 13, "middle", "bold")
 label_up(1470, 690, "VOUT")
-yl = led_v(1470, res_v(1470, 690, "R9", "2.2k"), "D6", "")
+yl = led_v(1470, res_v(1470, 690, "R9", "10k"), "D6", "")
 gnd(1470, yl)
 text(1470, yl + 48, "Output", 13, "middle", "bold")
 
@@ -471,7 +471,7 @@ gnd(760, cap_v(760, Y2, "C9", "1uF 50V"))
 
 text(980, Y2 - 40, "Red LED", 14, weight="bold", color=BLUE)
 label_up(1010, Y2, "VOUT")
-y1 = res_v(1010, Y2, "R10", "510R")
+y1 = res_v(1010, Y2, "R10", "1.5k")
 y3 = led_v(1010, y1, "D7", "KT-0603R", fill="#fca5a5")
 gnd(1010, nfet_v(1010, y3, "Q3", "2N7002", "OUTA"))
 
