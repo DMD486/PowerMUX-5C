@@ -135,6 +135,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
     <p>Designed for small network gear that runs from a fixed 5 V / 5 A USB-C supply, such as the UniFi Cloud Gateway
       Max, but it works with any device that takes plain 5 V over USB-C without a USB Power Delivery contract.
       <span class="note">Product names only describe compatibility; this project isn't affiliated with any of those companies.</span></p>
+    <p>For 54 V gateways and PoE switches on a barrel plug, see the sister project,
+      <a href="https://github.com/DMD486/PowerMUX-54">PowerMUX 54</a>: the same design, LEDs, alarm contact and case
+      construction, for 54 V / 3.9 A. Wire both boards' alarm contacts in series and one monitor input watches both.</p>
     <div class="grid">
       <div class="card"><h3>No downtime</h3><p>Each input has its own ideal diode. The healthy brick takes over in microseconds; a dead or shorted brick can't pull the output down.</p></div>
       <div class="card"><h3>UPS plus mains</h3><p>Put one brick on a UPS and one on the wall, or on two circuits. Either can drop out.</p></div>
@@ -256,6 +259,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
 <footer>
   <div class="wrap">
     PowerMUX 5C is open hardware under the <a href="https://github.com/DMD486/PowerMUX-5C/blob/main/LICENSE">CERN Open Hardware Licence v2 – Weakly Reciprocal</a>.
+    Sister project: <a href="https://github.com/DMD486/PowerMUX-54">PowerMUX 54</a> (54 V DC).
     Provided as-is, without warranty, and not certified to any safety standard.
   </div>
 </footer>

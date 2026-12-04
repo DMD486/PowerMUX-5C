@@ -12,6 +12,9 @@ It was designed for small network gear that runs from a fixed 5 V / 5 A USB-C su
 Power Delivery contract. Product names here only describe compatibility; this project is not affiliated with any of
 those companies, and nothing on the board or the case carries a third-party brand.
 
+Its sister project, **[PowerMUX 54](https://github.com/DMD486/PowerMUX-54)**, does the same job for **54 V** devices on
+5.5 × 2.1 mm barrel plugs (gateways and PoE switches, up to 3.9 A). See [Sister project](#sister-project-powermux-54).
+
 > **Project status: built, tested and working.** Rev A boards have been built, and the power failover has been tested
 > extensively in real use: losing either input switches the load to the other with no interruption. The 3D-printed case
 > has been printed and fits. The files here are **rev B**, which changes only the four LED resistors' values and the silkscreen; the
@@ -22,7 +25,7 @@ those companies, and nothing on the board or the case carries a third-party bran
 [How it works](#how-it-works) · [USB-C behaviour](#usb-c-behaviour-read-this-before-ordering) ·
 [Having it made](#having-the-board-made) · [Cost](#cost-by-volume) · [Case](#3d-printed-case) ·
 [Modifying it](#modifying-the-design) · [Files](#files) · [Revisions](#revision-history) · [Reference](#technical-reference) ·
-[Licence](#licence)
+[PowerMUX 54](#sister-project-powermux-54) · [Licence](#licence)
 
 ## Photos
 
@@ -501,6 +504,18 @@ MX74700T is rated to 100 V instead of 65 V. JLC lists TI's part at about $2.09; 
 - Infineon BSC0906NS, ISOMICRON ICPL-356, onsemi LM393 and CJ431 datasheets.
 - HDGC 2060-452-HDGC drawing: body 7.90 × 11.50 mm, PCB layout, 9 A / 320 V.
 - Datasheet links for every part: [`datasheets/INDEX.md`](datasheets/INDEX.md).
+
+## Sister project: PowerMUX 54
+
+[PowerMUX 54](https://github.com/DMD486/PowerMUX-54) is the same design for **54 V DC** gear: two 5.5 × 2.1 mm barrel-jack
+inputs, up to 3.9 A (210 W), with TI LM5050-1 ideal diodes and 100 V MOSFETs, and a 49 V detector on each input. It has the
+same four LEDs, the same TEST button, the same fail-safe alarm contact (closed = OK) and the same case construction.
+
+The two boards complement each other in a small rack: a PowerMUX 54 on the 54 V gateway or PoE switch and a PowerMUX 5C on
+the USB-C device beside it, each with one brick on a UPS and one on mains. Wire the two alarm contacts **in series** (J4.1
+of one board to J4.2 of the other) and a single monitor input watches both: the loop is closed only while both boards are
+healthy. Each closed contact adds its optocoupler's saturation voltage (a few tenths of a volt), which dry-contact inputs
+tolerate; check it with your monitor.
 
 ## Licence
 
