@@ -7,7 +7,8 @@ Rev B changes (see the main README's revision history):
     to make room; revision line now reads rev B.
   - Back silkscreen: new legend (LEDs, alarm contact, licence), from back_silk.py.
 
-Run once with KiCad's Python on the rev A board:  python.exe rev_b_update.py
+Run with KiCad's Python on the rev A board (re-running it on the rev B board refreshes the silkscreen):
+  python.exe rev_b_update.py
 Then refill zones / DRC / export as described in README.md. build_board.py already includes these changes for a full
 rebuild (which re-routes the board).
 """
@@ -26,16 +27,16 @@ NEW_LOGO = pcbnew.PCB_IO_KICAD_SEXPR().FootprintLoad(os.path.join(HERE, "ucg_par
 board = pcbnew.LoadBoard(PCB)
 fps = {f.GetReference(): f for f in board.GetFootprints()}
 
-if any(d.GetLayer() == pcbnew.B_SilkS for d in board.GetDrawings()):
-    raise SystemExit("bottom silkscreen already present: this board looks like rev B already")
-
 for ref, val in NEW_VALUES.items():
     fps[ref].SetValue(val)
 
-# front title and revision line: remove the rev A texts, add them at their rev B places
+# front title and revision line, and any earlier back legend: remove them, then add the current versions.
+# Safe to re-run on a board that is already rev B (it refreshes the silkscreen from back_silk.py).
 for d in list(board.GetDrawings()):
-    if d.GetLayer() == pcbnew.F_SilkS and isinstance(d, pcbnew.PCB_TEXT) and \
-            (d.GetText() == "Solid State ATS" or d.GetText().startswith("rev A")):
+    if not isinstance(d, pcbnew.PCB_TEXT):
+        continue
+    if d.GetLayer() == pcbnew.B_SilkS or (d.GetLayer() == pcbnew.F_SilkS and (
+            d.GetText() == "Solid State ATS" or d.GetText().startswith("rev A") or d.GetText().startswith("rev B"))):
         board.Remove(d)
 back_silk.add_front_title(board)
 

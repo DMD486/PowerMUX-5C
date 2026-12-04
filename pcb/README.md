@@ -27,7 +27,7 @@ rotation offset for Q1/Q2, folded back into `export_jlc.py` and `fab/powermux5c_
 | `route_finish.py` | Removes dangling autorouter stubs, adds GND stitching vias and makes sure every ground island is joined. |
 | `export_jlc.py` | Writes `fab/` (Gerbers, drill, CPL) and refreshes the three renders (top, angled, bottom). |
 | `make_logo_footprints.py` | Converts `../PowerMUX-5C-logo.png` and `../oshw-logo.webp` into silkscreen-only footprints in `ucg_parts.pretty/`. Run it with normal Python (needs Pillow) whenever a logo changes. |
-| `rev_b_update.py` | Turns the routed rev A board into rev B without touching copper: LED resistor values, larger open-source-hardware logo, title moved down, back-side legend. Run once with KiCad's Python. |
+| `rev_b_update.py` | Turns the routed rev A board into rev B without touching copper: LED resistor values, larger open-source-hardware logo, title moved down, back-side legend. Run with KiCad's Python; re-running it refreshes the silkscreen from `back_silk.py`. |
 | `back_silk.py` | The rev B silkscreen (front title position, logo position, back-side legend), shared by `build_board.py` and `rev_b_update.py`. |
 | `drcsum.py` | Prints a one-screen summary of a `kicad-cli pcb drc --format json` report. |
 | `ucg_parts.pretty/` | Custom footprints: `TerminalBlock_2060-452_1x02_P4.00mm_SMD` (alarm terminal, from the HDGC drawing's PCB layout; origin at the body centre), `SOP-4_SL_4.4x3.9mm_P2.54mm` (ICPL-356, from its datasheet's recommended land) and the two logos. |
@@ -65,9 +65,10 @@ rotation offset for Q1/Q2, folded back into `export_jlc.py` and `fab/powermux5c_
 - Every component has a designator at 0.8 mm text height. `build_board.py` places them automatically, clear of pads, other silkscreen and every part body.
 - The PowerMUX 5C logo is 18 × 2.6 mm on the drain band; the open-source-hardware logo is 6.6 × 7.0 mm at the rear centre
   (4.6 mm wide in rev A), with "Solid State ATS" and the revision line below it. Stitching vias stay off both logos.
-- **Back (rev B):** a centred legend in 0.9–1.5 mm text: the title and revision, what each LED means, how the alarm
-  contact works, and the licence (CERN-OHL-W v2, weakly reciprocal). The bottom has no parts; the legend runs over the
-  ground and VOUT pours and a few tented vias, as the rev A front text did without trouble.
+- **Back (rev B):** a left-justified legend in 0.9–1.5 mm text: the title and revision, what each LED means, how the
+  alarm contact works, and the licence (CERN-OHL-W v2, weakly reciprocal). The bottom has no parts; the legend runs over
+  the ground and VOUT pours. Its position and line spacing keep every letter clear of the via holes, since a hole through
+  a stroke breaks the letter.
 - **Ratings:** IN A / IN B are marked 5V 5A at the rear corners, OUT 5V 5A at the front, and a block right of Q2 reads
   "5V ONLY / NO USB PD / IN: 5V 5A / OUT: 5V 5A / USE 5A CABLES". `route_finish.py` keeps stitching vias off it.
 - The USB-C receptacles' outline lines that would run off the board edge are moved to the fab layer.
