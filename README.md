@@ -118,6 +118,31 @@ J4 is the output transistor of an optocoupler, isolated from the board (3.75 kV)
   - **Wire:** the WAGO 2060 takes 0.2–0.75 mm² (24–18 AWG) solid, stranded with a ferrule, or fine-stranded wire,
     stripped 5–6 mm. HDGC's drawing gives no wire range, so check the first board with your wire.
 
+#### Checking and connecting the contact
+
+J4 is the output of an optocoupler (a transistor switched by light), not a relay contact. It is polarity-sensitive, and a
+meter doesn't read it the way it reads a switch.
+
+- **Meter readings:** with the red probe on J4.1 (+), a closed contact usually reads somewhere around 50–150 Ω on the
+  resistance range. With the probes reversed it reads open. Many continuity beepers need under about 30–50 Ω, so they may
+  not beep. That is normal: the transistor holds about 0.1–0.2 V across itself, whatever the current.
+- **The best meter test:** use diode mode, red probe on J4.1. It should read about 0.1–0.2 V when closed (both inputs OK)
+  and OL when open (an input down, the TEST button held, or no power).
+- **What it works with:** inputs that supply their own small voltage through a pull-up and sense the contact pulling it
+  low. That covers UPS network-card dry-contact inputs, alarm panels, PLC inputs and GPIO pins with a pull-up. J4 sinks at
+  least 3 mA at well under 0.4 V, which those inputs read as closed.
+- **Wiring:** J4.1 goes to the input terminal and J4.2 to the input's ground or common. If the input never changes state,
+  check the polarity first.
+- **What it isn't suitable for:** inputs that run the contact on AC, sense it in both directions, need more than about
+  3 mA, or switch more than 80 V. Use an interposing relay for those.
+- **UniFi SuperLink Relay (USL-Relay):** its I1/I2 inputs are dry-contact inputs that read open or shorted to ground, which
+  suits J4. Connect J4.1 to I1 (or I2) and J4.2 to the relay's GND. Set the input to alarm when it **opens** (a normally
+  closed sensor). Ubiquiti doesn't publish the input's pull-up voltage or current, so check the first installation: with
+  it wired and powered, J4 should measure under about 0.4 V while the board is healthy, and pressing TEST should change
+  the input's state.
+- **Alarm settings in general:** J4 is closed while everything is OK and opens on any fault, including total power loss.
+  Configure your monitor for a normally closed contact.
+
 ## How it works
 
 ![schematic](schematic.png)
